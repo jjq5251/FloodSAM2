@@ -8,7 +8,7 @@ Official PyTorch implementation of **FloodSAM2** (*Adaptive SAR Contrast Calibra
 
 ## Highlights
 
-- **Parameter-Efficient Frozen-SAM2 Framework**: Preserves generalizable structural priors from a fully frozen SAM2 Hiera-L encoder while optimizing lightweight task-specific modules (**3.86M–3.90M** trainable parameters).
+- **Parameter-Efficient Frozen-SAM2 Framework**: Preserves generalizable structural priors from a fully frozen SAM2 Hiera-L encoder while optimizing lightweight task-specific modules (**3.86M** trainable parameters across both benchmarks).
 - **Adaptive Radiometric Contrast Interaction (`ARCI`)**: Embedded at Stage 2 of the encoder to estimate tile-level flood/background intensity-difference moments, remove uniform background shifts via midpoint centering, align dominant contrasts through a reliability gate, and symmetrically inject positive/negative evidence into both temporal streams.
 - **SAR-Guided Structured Subpixel Decoder (`SGSD`)**: Operates at half resolution with lossless $2\times$ `PixelUnshuffle` SAR cue fusion, predicting 16 joint $2\times 2$ binary label configurations and recovering sharp full-resolution flood masks via exact probabilistic marginalization.
 
@@ -17,11 +17,11 @@ Official PyTorch implementation of **FloodSAM2** (*Adaptive SAR Contrast Calibra
 | Dataset | Method | OA (%) | F1 (%) | Flood IoU (%) | mIoU (%) | BF1 (%) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **S1GFloods** | Frozen SAM2 | 97.99 | 96.81 | 93.81 | 95.46 | 93.84 |
-| **S1GFloods** | **FloodSAM2 (Ours)** | **98.50** | **97.62** | **95.35** | **96.59** | **95.76** |
+| **S1GFloods** | **FloodSAM2 (Ours)** | **98.44** | **97.52** | **95.17** | **96.45** | **95.59** |
 | **OmbriaS1** | Frozen SAM2 | 85.29 | 78.80 | 65.01 | 72.39 | 51.12 |
 | **OmbriaS1** | **FloodSAM2 (Ours)** | **88.53** | **84.17** | **72.66** | **78.08** | **58.63** |
 
-Compared with the frozen SAM2 baseline, FloodSAM2 reduces trainable parameters by **32.8%–33.5%**, peak training memory by **41.2%–50.5%**, and FP32 single-tile inference latency by **19.5%** on an RTX 3090 GPU.
+Compared with the frozen SAM2 baseline, FloodSAM2 reduces trainable parameters by **33.5%**, peak training memory by **41.2%–48.8%**, and FP32 single-tile inference latency by **19.5%** on an RTX 3090 GPU.
 
 ## Repository Structure
 
